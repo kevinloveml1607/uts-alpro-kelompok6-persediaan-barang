@@ -5,7 +5,6 @@
 #include <string>
 using namespace std;
 
-// Parent class: data dan perhitungan satu barang
 class Barang {
 private:
     string kode;
@@ -15,90 +14,27 @@ private:
     int hargaBeli;
 
 public:
-    // Constructor: mengisi nilai awal saat object dibuat
-    Barang(string k, string n, int s, int sm, int hb) {
-        kode = k;
-        nama = n;
-        stok = s;
-        stokMinimum = sm;
-        hargaBeli = hb;
-    }
+    Barang(const string& k, const string& n, int s, int sm, int hb);
+    virtual ~Barang();
 
-    // Destructor virtual: wajib agar object child terhapus benar lewat pointer Barang*
-    virtual ~Barang() {}
+    string getKode() const;
+    string getNama() const;
+    int getStok() const;
+    int getStokMinimum() const;
+    int getHargaBeli() const;
 
-    // Getter: membaca atribut private
-    string getKode() { return kode; }
-    string getNama() { return nama; }
-    int getStok() { return stok; }
-    int getStokMinimum() { return stokMinimum; }
-    int getHargaBeli() { return hargaBeli; }
+    bool setNama(const string& n);
+    bool setStokMinimum(int sm);
+    bool setHargaBeli(int hb);
 
-    // Setter dengan validasi: mengubah atribut, menolak nilai yang tidak valid
-    bool setNama(string n) {
-        if (n == "") return false;
-        nama = n;
-        return true;
-    }
-    bool setStokMinimum(int sm) {
-        if (sm < 0) return false;
-        stokMinimum = sm;
-        return true;
-    }
-    bool setHargaBeli(int hb) {
-        if (hb < 0) return false;
-        hargaBeli = hb;
-        return true;
-    }
+    string hitungStatus() const;
+    int hitungJumlahPesan() const;
+    int hitungBiayaPesan() const;
 
-    // Menentukan status (stok 0 dicek lebih dulu agar stok kosong selalu "Habis")
-    string hitungStatus() {
-        if (stok == 0) {
-            return "Habis";
-        } else if (stok < stokMinimum) {
-            return "Menipis";
-        } else {
-            return "Aman";
-        }
-    }
+    bool catatMasuk(int jumlah);
+    bool catatTerjual(int jumlah);
 
-    // Pesan sampai stok mencapai dua kali stok minimum
-    int hitungJumlahPesan() {
-        string status = hitungStatus();
-        if (status == "Habis" || status == "Menipis") {
-            return (2 * stokMinimum) - stok;
-        }
-        return 0;
-    }
-
-    int hitungBiayaPesan() {
-        return hitungJumlahPesan() * hargaBeli;
-    }
-
-    // Barang masuk: menambah stok, menolak jumlah negatif
-    bool catatMasuk(int jumlah) {
-        if (jumlah < 0) return false;
-        stok += jumlah;
-        return true;
-    }
-
-    // Barang terjual: menolak jumlah negatif atau melebihi stok, stok tidak berubah jika ditolak
-    bool catatTerjual(int jumlah) {
-        if (jumlah < 0 || jumlah > stok) return false;
-        stok -= jumlah;
-        return true;
-    }
-
-    // virtual: agar child class dapat menambahkan informasinya sendiri
-    virtual void tampilkan() {
-        cout << "Kode / Nama     : " << kode << " / " << nama << endl;
-        cout << "Stok            : " << stok << endl;
-        cout << "Stok minimum    : " << stokMinimum << endl;
-        cout << "Harga beli      : Rp" << hargaBeli << endl;
-        cout << "Status          : " << hitungStatus() << endl;
-        cout << "Jumlah dipesan  : " << hitungJumlahPesan() << " unit" << endl;
-        cout << "Biaya pemesanan : Rp" << hitungBiayaPesan() << endl;
-    }
+    virtual void tampilkan() const;
 };
 
 #endif

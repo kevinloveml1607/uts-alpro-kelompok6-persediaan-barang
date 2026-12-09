@@ -5,7 +5,7 @@
 using namespace std;
 
 int main() {
-    // Dua jenis child disimpan dalam satu array pointer Barang*
+    
     Barang* daftar[2];
     daftar[0] = new BarangKonsumsi("A01", "Mie Sedap", 3, 5, 2000, 180);
     daftar[1] = new BarangNonkonsumsi("B01", "Pulpen", 20, 5, 1500, 6);

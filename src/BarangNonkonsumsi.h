@@ -3,23 +3,16 @@
 
 #include "Barang.h"
 
-// Child class: barang non konsumsi (punya masa garansi)
 class BarangNonkonsumsi : public Barang {
 private:
     int garansiBulan;
 
 public:
-    BarangNonkonsumsi(string k, string n, int s, int sm, int hb, int garansi)
-        : Barang(k, n, s, sm, hb) {
-        garansiBulan = garansi;
-    }
+    BarangNonkonsumsi(const string& k, const string& n, int s, int sm, int hb, int garansi);
 
-    int getGaransi() { return garansiBulan; }
+    int getGaransi() const;
 
-    void tampilkan() override {
-        Barang::tampilkan();
-        cout << "Jenis           : Non konsumsi (garansi " << garansiBulan << " bulan)" << endl;
-    }
+    void tampilkan() const override;
 };
 
 #endif
