@@ -25,6 +25,11 @@ public:
 
     // Return -1 kalau kode tidak ditemukan
     int cariIndex(const string& kode) const;
+
+    // Kalau berhasil, objek jadi milik manager (di-delete di destruktor).
+    // Kalau gagal (penuh / kode duplikat / nullptr), pemanggil masih
+    // pemilik objek dan harus meng-delete sendiri.
+    bool tambahBarang(Barang* b);
 };
 
 #endif

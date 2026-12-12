@@ -18,3 +18,17 @@ int PersediaanManager::cariIndex(const string& kode) const {
     }
     return -1;
 }
+bool PersediaanManager::tambahBarang(Barang* b) {
+    if (b == nullptr) return false;
+    if (penuh()) {
+        cout << "Ditolak: data penuh (maksimal " << MAKS << " barang)." << endl;
+        return false;
+    }
+    if (cariIndex(b->getKode()) != -1) {
+        cout << "Ditolak: kode " << b->getKode() << " sudah dipakai." << endl;
+        return false;
+    }
+    daftar[jumlahData] = b;
+    jumlahData++;
+    return true;
+}
