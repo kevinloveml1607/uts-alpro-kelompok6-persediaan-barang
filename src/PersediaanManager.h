@@ -30,6 +30,7 @@ public:
     // Kalau gagal (penuh / kode duplikat / nullptr), pemanggil masih
     // pemilik objek dan harus meng-delete sendiri.
     bool tambahBarang(Barang* b);
+    void tampilSemua() const;
 };
 
 #endif

@@ -32,3 +32,14 @@ bool PersediaanManager::tambahBarang(Barang* b) {
     jumlahData++;
     return true;
 }
+void PersediaanManager::tampilSemua() const {
+    if (jumlahData == 0) {
+        cout << "Belum ada data barang." << endl;
+        return;
+    }
+    for (int i = 0; i < jumlahData; i++) {
+        cout << "--- Barang " << (i + 1) << " ---" << endl;
+        daftar[i]->tampilkan();
+        cout << endl;
+    }
+}
