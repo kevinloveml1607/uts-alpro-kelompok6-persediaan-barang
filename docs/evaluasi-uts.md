@@ -11,6 +11,9 @@ Evaluasi program terintegrasi UTS (`v1.0-UTS`) sebagai dasar pengembangan UAS.
 | 5 | Alur program | Alur linier tanpa menu, semua kode di `main()` dengan banyak blok validasi yang mirip | Pengguna tidak bisa memilih fitur dan kode sulit diubah | Aplikasi berbasis menu, class, dan method |
 | 6 | Rekapitulasi | Rekap hanya berupa total, tanpa daftar barang yang harus dipesan | Pengurus tidak tahu barang mana yang perlu dipesan | Method daftar barang yang harus dipesan |
 | 7 | Input pilihan lanjut | Jawaban "yes" terbaca "y" dan sisa huruf terbawa ke isian berikutnya | Kode barang berikutnya salah | Baca jawaban sebagai string dan ambil huruf pertama |
+| 8 | Rekapitulasi (cara hitung) | Rekap dihitung dari variabel total yang bertambah saat input, bukan dari data barang yang tersimpan | Rekap tidak bisa dihitung ulang kalau ada data yang dikoreksi | Rekap dihitung ulang dari array barang setiap kali ditampilkan |
+| 9 | Rekapitulasi (isi) | Rekap hanya berisi total dan nama barang terlaris, tanpa rata-rata, stok tertinggi, dan stok terendah | Pengurus tidak punya gambaran sebaran stok seluruh barang | Rekap jumlah barang, total dan rata-rata stok, stok tertinggi, dan stok terendah |
+| 10 | Rekapitulasi (akses) | Rekap hanya tampil sekali di akhir alur program | Pengurus tidak bisa melihat rekap kapan saja setelah ada transaksi | Rekap menjadi salah satu pilihan menu yang bisa dipanggil kapan saja |
 
 ## Bukti pengujian
 
