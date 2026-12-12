@@ -43,3 +43,11 @@ void PersediaanManager::tampilSemua() const {
         cout << endl;
     }
 }
+void PersediaanManager::cariBarang(const string& kode) const {
+    int idx = cariIndex(kode);
+    if (idx == -1) {
+        cout << "Barang dengan kode " << kode << " tidak ditemukan." << endl;
+        return;
+    }
+    daftar[idx]->tampilkan();
+}

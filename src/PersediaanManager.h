@@ -31,6 +31,7 @@ public:
     // pemilik objek dan harus meng-delete sendiri.
     bool tambahBarang(Barang* b);
     void tampilSemua() const;
+    void cariBarang(const string& kode) const;
 };
 
 #endif
