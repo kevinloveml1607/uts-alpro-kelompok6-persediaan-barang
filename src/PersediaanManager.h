@@ -34,6 +34,7 @@ public:
     void cariBarang(const string& kode) const;
     bool ubahBarang(const string& kode, const string& namaBaru,
                      int stokMinimumBaru, int hargaBeliBaru);
+    bool barangMasuk(const string& kode, int jumlah);
 };
 
 #endif

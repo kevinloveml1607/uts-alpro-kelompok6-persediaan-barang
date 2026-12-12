@@ -66,3 +66,17 @@ bool PersediaanManager::ubahBarang(const string& kode, const string& namaBaru,
     if (!ok) cout << "Sebagian data tidak valid dan tidak diubah." << endl;
     return ok;
 }
+bool PersediaanManager::barangMasuk(const string& kode, int jumlah) {
+    int idx = cariIndex(kode);
+    if (idx == -1) {
+        cout << "Barang dengan kode " << kode << " tidak ditemukan." << endl;
+        return false;
+    }
+    if (jumlah <= 0 || !daftar[idx]->catatMasuk(jumlah)) {
+        cout << "Ditolak: jumlah barang masuk harus lebih dari 0." << endl;
+        return false;
+    }
+    cout << "Berhasil. Stok " << daftar[idx]->getNama() << " sekarang "
+         << daftar[idx]->getStok() << " (" << daftar[idx]->hitungStatus() << ")." << endl;
+    return true;
+}
