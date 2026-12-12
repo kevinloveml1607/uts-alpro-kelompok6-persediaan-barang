@@ -80,3 +80,19 @@ bool PersediaanManager::barangMasuk(const string& kode, int jumlah) {
          << daftar[idx]->getStok() << " (" << daftar[idx]->hitungStatus() << ")." << endl;
     return true;
 }
+
+bool PersediaanManager::barangTerjual(const string& kode, int jumlah) {
+    int idx = cariIndex(kode);
+    if (idx == -1) {
+        cout << "Barang dengan kode " << kode << " tidak ditemukan." << endl;
+        return false;
+    }
+    if (jumlah <= 0 || !daftar[idx]->catatTerjual(jumlah)) {
+        cout << "Ditolak: jumlah harus lebih dari 0 dan tidak melebihi stok ("
+             << daftar[idx]->getStok() << ")." << endl;
+        return false;
+    }
+    cout << "Berhasil. Stok " << daftar[idx]->getNama() << " sekarang "
+         << daftar[idx]->getStok() << " (" << daftar[idx]->hitungStatus() << ")." << endl;
+    return true;
+}
