@@ -32,6 +32,8 @@ public:
     bool tambahBarang(Barang* b);
     void tampilSemua() const;
     void cariBarang(const string& kode) const;
+    bool ubahBarang(const string& kode, const string& namaBaru,
+                     int stokMinimumBaru, int hargaBeliBaru);
 };
 
 #endif

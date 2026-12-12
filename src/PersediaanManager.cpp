@@ -51,3 +51,18 @@ void PersediaanManager::cariBarang(const string& kode) const {
     }
     daftar[idx]->tampilkan();
 }
+
+bool PersediaanManager::ubahBarang(const string& kode, const string& namaBaru,
+                                   int stokMinimumBaru, int hargaBeliBaru) {
+    int idx = cariIndex(kode);
+    if (idx == -1) {
+        cout << "Barang dengan kode " << kode << " tidak ditemukan." << endl;
+        return false;
+    }
+    bool ok = true;
+    ok = daftar[idx]->setNama(namaBaru) && ok;
+    ok = daftar[idx]->setStokMinimum(stokMinimumBaru) && ok;
+    ok = daftar[idx]->setHargaBeli(hargaBeliBaru) && ok;
+    if (!ok) cout << "Sebagian data tidak valid dan tidak diubah." << endl;
+    return ok;
+}
