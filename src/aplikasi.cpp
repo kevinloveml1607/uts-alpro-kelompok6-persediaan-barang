@@ -49,11 +49,10 @@ void tampilMenu() {
     cout << "2. Tampilkan semua barang" << endl;
     cout << "3. Cari barang" << endl;
     cout << "4. Ubah data barang" << endl;
-    cout << "5. Catat barang masuk" << endl;
-    cout << "6. Catat barang terjual" << endl;
-    cout << "7. Daftar barang yang harus dipesan" << endl;
-    cout << "8. Rekap persediaan" << endl;
-    cout << "0. Keluar" << endl;
+    cout << "5. Proses barang (masuk, terjual, daftar pesan)" << endl;
+    cout << "6. Rekap persediaan" << endl;
+    cout << "7. Informasi aplikasi" << endl;
+    cout << "8. Keluar" << endl;
 }
 
 // ===== Tahap 8: pilihan jenis barang =====
@@ -134,13 +133,47 @@ void menuTerjual(PersediaanManager& pm) {
     pm.barangTerjual(kode, jumlah);
 }
 
+// Sub-menu "Proses atau Hitung Data"
+void menuProses(PersediaanManager& pm) {
+    int pilihan;
+    do {
+        cout << "--- Proses Barang ---" << endl;
+        cout << "1. Catat barang masuk" << endl;
+        cout << "2. Catat barang terjual" << endl;
+        cout << "3. Daftar barang yang harus dipesan dan total biaya" << endl;
+        cout << "0. Kembali ke menu utama" << endl;
+        pilihan = bacaInt("Pilih proses (0-3): ", 0, 3);
+        cout << endl;
+
+        switch (pilihan) {
+            case 1: menuMasuk(pm); break;
+            case 2: menuTerjual(pm); break;
+            case 3: pm.tampilDaftarPesan(); break;
+            case 0: break;
+        }
+        cout << endl;
+    } while (pilihan != 0);
+}
+
+void menuInformasi() {
+    cout << "===== INFORMASI APLIKASI =====" << endl;
+    cout << "Nama aplikasi : Sistem Manajemen Persediaan Barang" << endl;
+    cout << "Versi         : 2.0" << endl;
+    cout << "Mata kuliah   : Algoritma dan Pengantar Pemrograman (SSI1144)" << endl;
+    cout << "Kelompok      : 6" << endl;
+    cout << "Anggota       :" << endl;
+    cout << "  1. Lucy Filipini Vita Katarina (322610008)" << endl;
+    cout << "  2. Kevin Sebastian Liem (322610006)" << endl;
+    cout << "Institusi     : Universitas Ma Chung" << endl;
+}
+
 int main() {
     PersediaanManager pm;
     int pilihan;
 
     do {
         tampilMenu();
-        pilihan = bacaInt("Pilih menu (0-8): ", 0, 8);
+        pilihan = bacaInt("Pilih menu (1-8): ", 1, 8);
         cout << endl;
 
         switch (pilihan) {
@@ -148,14 +181,13 @@ int main() {
             case 2: pm.tampilSemua(); break;
             case 3: menuCari(pm); break;
             case 4: menuUbah(pm); break;
-            case 5: menuMasuk(pm); break;
-            case 6: menuTerjual(pm); break;
-            case 7: pm.tampilDaftarPesan(); break;
-            case 8: pm.tampilRekap(); break;
-            case 0: cout << "Terima kasih." << endl; break;
+            case 5: menuProses(pm); break;
+            case 6: pm.tampilRekap(); break;
+            case 7: menuInformasi(); break;
+            case 8: cout << "Terima kasih." << endl; break;
         }
         cout << endl;
-    } while (pilihan != 0);
+    } while (pilihan != 8);
 
     return 0;
 }
