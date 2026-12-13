@@ -37,6 +37,7 @@ public:
     bool barangMasuk(const string& kode, int jumlah);
     bool barangTerjual(const string& kode, int jumlah);
     int hitungTotalBiayaPesan() const;
+    void tampilDaftarPesan() const;
 };
 
 #endif

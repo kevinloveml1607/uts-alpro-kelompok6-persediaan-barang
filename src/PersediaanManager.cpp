@@ -102,3 +102,23 @@ int PersediaanManager::hitungTotalBiayaPesan() const {
     for (int i = 0; i < jumlahData; i++) total += daftar[i]->hitungBiayaPesan();
     return total;
 }
+
+void PersediaanManager::tampilDaftarPesan() const {
+    int banyak = 0;
+    for (int i = 0; i < jumlahData; i++) {
+        int jumlahPesan = daftar[i]->hitungJumlahPesan();
+        if (jumlahPesan > 0) {
+            banyak++;
+            cout << banyak << ". " << daftar[i]->getKode() << " | " << daftar[i]->getNama()
+                 << " | stok " << daftar[i]->getStok()
+                 << " | minimum " << daftar[i]->getStokMinimum()
+                 << " | pesan " << jumlahPesan << " unit"
+                 << " | biaya Rp" << daftar[i]->hitungBiayaPesan() << endl;
+        }
+    }
+    if (banyak == 0) {
+        cout << "Tidak ada barang yang harus dipesan." << endl;
+        return;
+    }
+    cout << "Total biaya pemesanan: Rp" << hitungTotalBiayaPesan() << endl;
+}
