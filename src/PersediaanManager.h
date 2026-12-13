@@ -36,6 +36,7 @@ public:
                      int stokMinimumBaru, int hargaBeliBaru);
     bool barangMasuk(const string& kode, int jumlah);
     bool barangTerjual(const string& kode, int jumlah);
+    int hitungTotalBiayaPesan() const;
 };
 
 #endif

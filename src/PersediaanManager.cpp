@@ -96,3 +96,9 @@ bool PersediaanManager::barangTerjual(const string& kode, int jumlah) {
          << daftar[idx]->getStok() << " (" << daftar[idx]->hitungStatus() << ")." << endl;
     return true;
 }
+
+int PersediaanManager::hitungTotalBiayaPesan() const {
+    int total = 0;
+    for (int i = 0; i < jumlahData; i++) total += daftar[i]->hitungBiayaPesan();
+    return total;
+}
