@@ -1,4 +1,5 @@
 #include "PersediaanManager.h"
+#include <iomanip>
 
 PersediaanManager::PersediaanManager() : jumlahData(0) {
     for (int i = 0; i < MAKS; i++) daftar[i] = nullptr;
@@ -121,4 +122,27 @@ void PersediaanManager::tampilDaftarPesan() const {
         return;
     }
     cout << "Total biaya pemesanan: Rp" << hitungTotalBiayaPesan() << endl;
+}
+
+void PersediaanManager::tampilRekap() const {
+    if (jumlahData == 0) {
+        cout << "Belum ada data untuk direkap." << endl;
+        return;
+    }
+    long long totalStok = 0;
+    int iMax = 0, iMin = 0;
+    for (int i = 0; i < jumlahData; i++) {
+        totalStok += daftar[i]->getStok();
+        if (daftar[i]->getStok() > daftar[iMax]->getStok()) iMax = i;
+        if (daftar[i]->getStok() < daftar[iMin]->getStok()) iMin = i;
+    }
+    double rata = (double)totalStok / jumlahData;
+
+    cout << "Jumlah jenis barang : " << jumlahData << endl;
+    cout << "Total stok          : " << totalStok << endl;
+    cout << fixed << setprecision(2);
+    cout << "Rata-rata stok      : " << rata << endl;
+    cout.unsetf(ios::fixed);
+    cout << "Stok tertinggi      : " << daftar[iMax]->getNama() << " (" << daftar[iMax]->getStok() << ")" << endl;
+    cout << "Stok terendah       : " << daftar[iMin]->getNama() << " (" << daftar[iMin]->getStok() << ")" << endl;
 }
