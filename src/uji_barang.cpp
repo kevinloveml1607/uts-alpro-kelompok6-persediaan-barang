@@ -11,11 +11,17 @@ int main() {
 
     BarangKonsumsi barangMasaSimpanBatas("K02", "Susu", 1, 5, 3000, 30);
     BarangKonsumsi barangMasaSimpanLebih("K03", "Makanan", 1, 5, 3000, 31);
+    BarangNonkonsumsi barangTanpaGaransi("N02", "Barang", 1, 5, 3000, 0);
+    BarangNonkonsumsi barangDenganGaransi("N03", "Barang", 1, 5, 3000, 1);
     cout << "=== Uji method khusus child ===" << endl;
     cout << "Masa simpan pendek (30 hari): "
          << (barangMasaSimpanBatas.masaSimpanPendek() ? "ya" : "tidak") << endl;
     cout << "Masa simpan pendek (31 hari): "
          << (barangMasaSimpanLebih.masaSimpanPendek() ? "ya" : "tidak") << endl;
+    cout << "Garansi aktif (0 bulan): "
+         << (barangTanpaGaransi.garansiAktif() ? "ya" : "tidak") << endl;
+    cout << "Garansi aktif (1 bulan): "
+         << (barangDenganGaransi.garansiAktif() ? "ya" : "tidak") << endl;
 
     cout << "=== Tampil awal ===" << endl;
     for (int i = 0; i < 2; i++) {
