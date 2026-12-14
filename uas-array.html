@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Implementasi Array UAS | Kelompok 6</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">Kelompok 6</a>
+      <nav class="main-nav" aria-label="Navigasi utama">
+        <a href="index.html">Beranda</a>
+        <a href="uas-analisis.html">Analisis Kebutuhan UAS</a>
+        <a href="uas-array.html" aria-current="page">Implementasi Array UAS</a>
+        <a href="uas-class-diagram.html">Class Diagram UAS</a>
+        <a href="uas-oop.html">Implementasi OOP UAS</a>
+        <a href="uas-galeri.html">Galeri Fitur UAS</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+    <section class="page-heading">
+      <p class="eyebrow">Proyek UAS · Studi Kasus 06</p>
+      <h1>Implementasi Array</h1>
+      <p>Pengelolaan kumpulan barang dengan array pointer berkapasitas maksimum 50 data.</p>
+    </section>
+
+    <section class="card">
+      <h2>Struktur Data di PersediaanManager</h2>
+      <p>Array dan penghitung jumlah data dideklarasikan sebagai anggota private pada <code>PersediaanManager</code>. Setiap elemen array bertipe <code>Barang*</code>, sehingga dapat menunjuk object dari <code>BarangKonsumsi</code> maupun <code>BarangNonkonsumsi</code>.</p>
+      <pre><code>private:
+    static const int MAKS = 50;
+    Barang* daftar[MAKS];
+    int jumlahData;</code></pre>
+      <p><code>daftar</code> memiliki 50 slot pointer yang tetap, sedangkan object barang dibuat terpisah dan ditunjuk oleh slot yang terisi. <code>jumlahData</code> menunjukkan jumlah elemen aktif; elemen aktif disimpan berurutan dari indeks 0 sampai <code>jumlahData - 1</code>.</p>
+    </section>
+
+    <section class="card">
+      <h2>Inisialisasi dan Kapasitas</h2>
+      <p>Constructor mengawali jumlah data dengan 0 dan mengisi setiap slot dengan <code>nullptr</code>. Pengecekan kapasitas dilakukan sebelum menulis ke array.</p>
+      <pre><code>PersediaanManager::PersediaanManager() : jumlahData(0) {
+    for (int i = 0; i &lt; MAKS; i++) daftar[i] = nullptr;
+}
+
+bool PersediaanManager::penuh() const {
+    return jumlahData &gt;= MAKS;
+}</code></pre>
+      <p>Jika semua 50 slot telah digunakan, aplikasi menolak barang berikutnya dan tidak menulis melewati batas array.</p>
+      <a href="assets/screenshot/uas-penuh.png"><img src="assets/screenshot/uas-penuh.png" alt="Aplikasi menolak penambahan barang ketika kapasitas array penuh" loading="lazy"></a>
+      <p><small>Bukti penolakan ketika kapasitas penyimpanan sudah penuh.</small></p>
+    </section>
+
+    <section class="card">
+      <h2>Menambahkan Barang</h2>
+      <p>Method <code>tambahBarang</code> memastikan pointer tidak kosong, kapasitas masih tersedia, dan kode barang belum pernah digunakan. Jika semua syarat dipenuhi, pointer ditempatkan pada slot berikutnya dan penghitung dinaikkan.</p>
+      <pre><code>bool PersediaanManager::tambahBarang(Barang* b) {
+    if (b == nullptr) return false;
+    if (penuh()) {
+              cout &lt;&lt; "Ditolak: data penuh (maksimal "
+                   &lt;&lt; MAKS &lt;&lt; " barang)." &lt;&lt; endl;
+        return false;
+    }
+          if (cariIndex(b-&gt;getKode()) != -1) {
+              cout &lt;&lt; "Ditolak: kode " &lt;&lt; b-&gt;getKode()
+                   &lt;&lt; " sudah dipakai." &lt;&lt; endl;
+              return false;
+          }
+
+    daftar[jumlahData] = b;
+    jumlahData++;
+    return true;
+}</code></pre>
+      <p>Jika berhasil, kepemilikan object berpindah ke <code>PersediaanManager</code>, yang akan menghapus object saat manager dihancurkan. Jika penambahan gagal, pemanggil tetap bertanggung jawab menghapus object yang telah dibuat.</p>
+      <p>Perilaku kode duplikat, kapasitas penuh, dan penyimpanan 10 barang ditunjukkan pada <a href="uas-galeri.html">galeri bukti fitur UAS</a>.</p>
+    </section>
+
+    <section class="card">
+      <h2>Mencari Barang</h2>
+      <p>Pencarian dilakukan berurutan pada bagian array yang sudah terisi, bukan pada seluruh 50 slot. Method mengembalikan indeks saat kode cocok atau <code>-1</code> jika tidak ditemukan.</p>
+      <pre><code>int PersediaanManager::cariIndex(const string&amp; kode) const {
+    for (int i = 0; i &lt; jumlahData; i++) {
+        if (daftar[i]-&gt;getKode() == kode) return i;
+    }
+    return -1;
+}</code></pre>
+      <p>Ini adalah pencarian linear dengan kompleksitas waktu O(n), dengan <code>n</code> sebagai jumlah barang yang sedang tersimpan. Karena kapasitas maksimum 50, pemeriksaan membandingkan paling banyak 50 kode.</p>
+    </section>
+
+    <section class="card">
+      <h2>Penggunaan Array dalam Fitur Aplikasi</h2>
+      <ul>
+        <li><strong>Tampilkan semua:</strong> menelusuri indeks aktif dan memanggil method tampilan barang.</li>
+        <li><strong>Cari, ubah, dan transaksi:</strong> mencari indeks berdasarkan kode lalu mengakses object pada slot tersebut.</li>
+        <li><strong>Pemesanan kembali dan rekap:</strong> menelusuri seluruh data aktif untuk menghitung informasi persediaan.</li>
+        <li><strong>Pewarisan dan polimorfisme:</strong> pointer bertipe <code>Barang*</code> memungkinkan array menampung object dari kedua class turunan.</li>
+      </ul>
+      <p>Array menyimpan data hanya selama program berjalan; aplikasi belum menyimpan persediaan ke file atau database. Rincian kebutuhan sistem terdapat pada <a href="uas-analisis.html">analisis kebutuhan UAS</a>, sedangkan struktur hubungan class ada di <a href="uas-class-diagram.html">diagram class</a>.</p>
+    </section>
+
+    <section class="card">
+      <h2>Pengelolaan Memori dan Pengujian</h2>
+      <p>Manager menghapus semua object yang berhasil dimasukkan ketika destructor dipanggil. Class manager menonaktifkan copy constructor dan copy assignment agar pointer yang dimiliki tidak tersalin dan dihapus dua kali.</p>
+      <pre><code>PersediaanManager::~PersediaanManager() {
+    for (int i = 0; i &lt; jumlahData; i++) delete daftar[i];
+}</code></pre>
+      <p>Pengujian integrasi pada <code>src/uji_integrasi.cpp</code> memeriksa barang duplikat, pencarian, serta batas kapasitas 50: 50 barang pertama diterima dan barang ke-51 ditolak.</p>
+      <p>Untuk cara kompilasi dan menjalankan aplikasi, lihat <a href="uas-oop.html#petunjuk-menjalankan-program">panduan menjalankan program</a>.</p>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="container">Kelompok 6 <span aria-hidden="true">·</span> Sistem Informasi</div></footer>
+</body>
+</html>
