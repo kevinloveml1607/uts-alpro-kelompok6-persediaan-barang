@@ -213,6 +213,44 @@ h1 {
   font-size: 0.9rem;
 }
 
+.screenshot-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.screenshot-card {
+  min-width: 0;
+  margin: 0;
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fbfdfd;
+}
+
+.screenshot-card > a {
+  display: block;
+  padding: 0.5rem;
+  border-radius: 8px;
+  background: #101010;
+}
+
+.screenshot-card img {
+  width: 100%;
+}
+
+.screenshot-card figcaption {
+  margin-top: 0.75rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.screenshot-card figcaption strong {
+  display: block;
+  margin-bottom: 0.2rem;
+  color: var(--ink);
+}
+
 .table-wrap {
   max-width: 100%;
   overflow-x: auto;
@@ -302,7 +340,8 @@ img {
   }
 
   .details,
-  .link-grid {
+  .link-grid,
+  .screenshot-grid {
     grid-template-columns: 1fr;
   }
 
