@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Analisis Kebutuhan UAS | Kelompok 6</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">Kelompok 6</a>
+      <nav class="main-nav" aria-label="Navigasi utama">
+        <a href="index.html">Beranda</a><a href="analisis.html">Analisis Masalah</a><a href="modul-a.html">Modul A</a><a href="modul-b.html">Modul B</a><a href="terintegrasi.html">Program Terintegrasi</a><a href="uas-perbandingan.html">Perbandingan UTS-UAS</a><a href="uas-analisis.html" aria-current="page">Analisis Kebutuhan UAS</a><a href="refleksi.html">Refleksi</a><a href="pernyataan-ai.html">Pernyataan AI</a><a href="uas-class-diagram.html">UAS Class Diagram</a><a href="uas-oop.html">UAS Implementasi OOP</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+    <section class="page-heading">
+      <p class="eyebrow">Proyek UAS · Studi Kasus 06</p>
+      <h1>Analisis Kebutuhan</h1>
+      <p>Sistem Manajemen Persediaan Barang untuk mencatat barang koperasi dan memantau perubahan stok.</p>
+    </section>
+
+    <section class="card">
+      <h2>Latar Belakang dan Tujuan</h2>
+      <p>Pada program UTS, barang diproses satu per satu dan rekapitulasi bergantung pada nilai yang dikumpulkan selama input. Petugas belum dapat memilih barang yang sudah diproses untuk dilihat, dicari, atau diperbarui kembali.</p>
+      <p>Versi UAS mengembangkan program tersebut menjadi aplikasi console yang menyimpan beberapa object barang selama aplikasi berjalan. Petugas dapat mengelola data barang dan transaksi persediaan, sedangkan pengurus dapat melihat status stok, daftar pemesanan kembali, dan rekap.</p>
+      <p>Pengguna utama adalah petugas koperasi yang memasukkan data dan transaksi, serta pengurus yang menggunakan informasi persediaan untuk menentukan pemesanan kembali.</p>
+    </section>
+
+    <section class="card">
+      <h2>Kebutuhan Fungsional</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>ID</th><th>Kebutuhan</th><th>Perilaku yang diharapkan</th></tr></thead>
+          <tbody>
+            <tr><td>F01</td><td>Menambahkan barang</td><td>Petugas memilih jenis barang, lalu memasukkan kode, nama, stok awal, stok minimum, harga beli, dan atribut khusus jenisnya. Kode duplikat dan penambahan saat kapasitas penuh ditolak.</td></tr>
+            <tr><td>F02</td><td>Menampilkan barang</td><td>Aplikasi menampilkan seluruh barang beserta jenis, stok, status, kebutuhan pemesanan, dan biayanya. Jika belum ada data, aplikasi memberi pesan yang sesuai.</td></tr>
+            <tr><td>F03</td><td>Mencari barang</td><td>Petugas mencari barang menggunakan kode unik; aplikasi menampilkan data jika ditemukan dan memberi pesan jika tidak ditemukan.</td></tr>
+            <tr><td>F04</td><td>Mengubah data</td><td>Petugas dapat mengubah nama, stok minimum, dan harga beli. Kode yang tidak ditemukan atau nilai yang tidak valid tidak boleh dianggap berhasil.</td></tr>
+            <tr><td>F05</td><td>Mencatat barang masuk</td><td>Petugas memilih barang berdasarkan kode dan memasukkan jumlah positif; stok barang bertambah.</td></tr>
+            <tr><td>F06</td><td>Mencatat barang terjual</td><td>Petugas memilih barang berdasarkan kode dan memasukkan jumlah positif yang tidak melebihi stok; stok berkurang jika transaksi valid.</td></tr>
+            <tr><td>F07</td><td>Mengelola pemesanan kembali</td><td>Aplikasi menampilkan barang yang habis atau menipis, jumlah yang perlu dipesan, dan total biaya pemesanan.</td></tr>
+            <tr><td>F08</td><td>Menampilkan rekap</td><td>Aplikasi menghitung jumlah jenis barang, total dan rata-rata stok, serta barang dengan stok tertinggi dan terendah dari data yang tersimpan.</td></tr>
+            <tr><td>F09</td><td>Menampilkan informasi aplikasi</td><td>Aplikasi menampilkan nama, versi, mata kuliah, kelompok, anggota, dan institusi.</td></tr>
+            <tr><td>F10</td><td>Menjaga alur aplikasi</td><td>Menu utama berulang sampai pengguna memilih keluar; pilihan di luar rentang ditolak dan diminta ulang.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Data yang Dikelola</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Class</th><th>Data</th><th>Peran</th></tr></thead>
+          <tbody>
+            <tr><td><code>Barang</code></td><td>Kode, nama, stok, stok minimum, harga beli</td><td>Parent class untuk data dan perilaku umum barang.</td></tr>
+            <tr><td><code>BarangKonsumsi</code></td><td>Masa simpan (hari), selain data yang diwarisi dari <code>Barang</code></td><td>Child class untuk barang konsumsi; menyediakan informasi dan perilaku khusus masa simpan.</td></tr>
+            <tr><td><code>BarangNonkonsumsi</code></td><td>Garansi (bulan), selain data yang diwarisi dari <code>Barang</code></td><td>Child class untuk barang nonkonsumsi; menyediakan informasi dan perilaku khusus garansi.</td></tr>
+            <tr><td><code>PersediaanManager</code></td><td>Array <code>Barang*[50]</code> dan jumlah data yang terisi</td><td>Mengelola kumpulan object, pencarian, transaksi, pemesanan kembali, dan rekapitulasi.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Kode barang menjadi identitas unik yang digunakan untuk pencarian dan transaksi. Array menyimpan object dari kedua child class melalui pointer ke parent class <code>Barang</code>.</p>
+    </section>
+
+    <section class="card">
+      <h2>Menu Aplikasi</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Pilihan</th><th>Menu</th><th>Kegunaan</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>Tambah barang</td><td>Mencatat barang konsumsi atau nonkonsumsi.</td></tr>
+            <tr><td>2</td><td>Tampilkan semua barang</td><td>Melihat seluruh data barang dan status persediaannya.</td></tr>
+            <tr><td>3</td><td>Cari barang</td><td>Mencari satu barang berdasarkan kode.</td></tr>
+            <tr><td>4</td><td>Ubah data barang</td><td>Memperbarui nama, stok minimum, atau harga beli.</td></tr>
+            <tr><td>5</td><td>Proses barang</td><td>Submenu untuk mencatat barang masuk, barang terjual, melihat daftar pemesanan kembali dan total biayanya, atau kembali ke menu utama.</td></tr>
+            <tr><td>6</td><td>Rekap persediaan</td><td>Melihat jumlah, total, rata-rata, stok tertinggi, dan stok terendah.</td></tr>
+            <tr><td>7</td><td>Informasi aplikasi</td><td>Melihat identitas aplikasi dan kelompok.</td></tr>
+            <tr><td>8</td><td>Keluar</td><td>Mengakhiri aplikasi.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Aturan Bisnis dan Validasi</h2>
+      <ul>
+        <li>Status barang adalah <strong>Habis</strong> jika stok 0, <strong>Menipis</strong> jika stok kurang dari stok minimum, dan <strong>Aman</strong> jika stok sama dengan atau lebih dari stok minimum.</li>
+        <li>Barang Habis atau Menipis dipesan sampai jumlah stok mencapai dua kali stok minimum. Biaya pemesanan adalah jumlah pesan dikalikan harga beli per unit.</li>
+        <li>Kode barang harus unik; array statis menampung maksimal 50 object. Penambahan data ditolak ketika kapasitas penuh.</li>
+        <li>Stok, stok minimum, harga beli, masa simpan, dan jumlah transaksi tidak boleh bernilai negatif. Barang terjual tidak boleh melebihi stok tersedia.</li>
+        <li>Input menu harus berada pada rentang pilihan yang tersedia. Kode tidak ditemukan, array kosong, dan array penuh ditangani dengan pesan yang sesuai.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>Batasan Sistem</h2>
+      <ul>
+        <li>Aplikasi menggunakan C++ dan dijalankan melalui console atau terminal.</li>
+        <li>Data hanya disimpan selama aplikasi berjalan dan tidak dipertahankan setelah program ditutup.</li>
+        <li>Kapasitas array statis adalah 50 object; program harus menunjukkan penggunaan beberapa object, minimal 10, saat demonstrasi.</li>
+        <li>Pencarian menggunakan pencarian linear berdasarkan kode.</li>
+        <li>Database, GUI, framework, dan library eksternal tidak digunakan.</li>
+      </ul>
+      <p>Lihat <a href="uas-perbandingan.html">perbandingan UTS-UAS</a>, <a href="uas-class-diagram.html">class diagram</a>, dan <a href="uas-oop.html">implementasi OOP serta petunjuk menjalankan program</a>.</p>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="container">Kelompok 6 <span aria-hidden="true">·</span> Sistem Informasi</div></footer>
+</body>
+</html>
