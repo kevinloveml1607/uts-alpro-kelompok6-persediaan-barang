@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>UAS Implementasi OOP | Kelompok 6</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">Kelompok 6</a>
+      <nav class="main-nav" aria-label="Navigasi utama">
+        <a href="index.html">Beranda</a><a href="analisis.html">Analisis Masalah</a><a href="modul-a.html">Modul A</a><a href="modul-b.html">Modul B</a><a href="terintegrasi.html">Program Terintegrasi</a><a href="refleksi.html">Refleksi</a><a href="pernyataan-ai.html">Pernyataan AI</a><a href="uas-class-diagram.html">UAS Class Diagram</a><a href="uas-oop.html" aria-current="page">UAS Implementasi OOP</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+    <section class="page-heading"><p class="eyebrow">Proyek UAS · Studi Kasus 06</p><h1>Implementasi OOP</h1><p>Parent class, child class, constructor, atribut, method, encapsulation, dan object</p></section>
+
+    <section class="card"><h2>Ringkasan</h2>
+      <p>Pada UTS, seluruh logika berada di fungsi <code>main()</code> dan memproses satu barang pada satu waktu. Pada UAS, data dan perhitungan barang dikemas dalam class <code>Barang</code>, dengan dua child class yang menambahkan ciri masing-masing jenis barang. Setiap class dipisah menjadi file <code>.h</code> (deklarasi) dan <code>.cpp</code> (isi method).</p>
+      <div class="table-wrap"><table><thead><tr><th>File</th><th>Isi</th></tr></thead><tbody>
+        <tr><td><code>src/Barang.h</code> dan <code>Barang.cpp</code></td><td>Parent class</td></tr>
+        <tr><td><code>src/BarangKonsumsi.h</code> dan <code>.cpp</code></td><td>Child class barang konsumsi</td></tr>
+        <tr><td><code>src/BarangNonkonsumsi.h</code> dan <code>.cpp</code></td><td>Child class barang non konsumsi</td></tr>
+        <tr><td><code>src/uji_barang.cpp</code></td><td>Program uji class</td></tr>
+      </tbody></table></div>
+    </section>
+
+    <section class="card"><h2>Konsep OOP yang Dipakai</h2>
+      <div class="table-wrap"><table><thead><tr><th>Konsep</th><th>Penerapan pada proyek</th></tr></thead><tbody>
+        <tr><td><strong>Class dan object</strong></td><td><code>Barang</code> adalah cetakan; setiap barang (misalnya Mie Sedap atau Pulpen) adalah satu object.</td></tr>
+        <tr><td><strong>Atribut</strong></td><td>kode, nama, stok, stokMinimum, hargaBeli pada <code>Barang</code>; masaSimpanHari pada <code>BarangKonsumsi</code>; garansiBulan pada <code>BarangNonkonsumsi</code>.</td></tr>
+        <tr><td><strong>Constructor</strong></td><td>Mengisi seluruh atribut saat object dibuat. Constructor child memanggil constructor parent.</td></tr>
+        <tr><td><strong>Encapsulation</strong></td><td>Atribut bersifat <em>private</em>. Data dibaca lewat getter dan diubah lewat setter yang menolak nilai tidak valid (misalnya stok minimum negatif).</td></tr>
+        <tr><td><strong>Method</strong></td><td>hitungStatus, hitungJumlahPesan, hitungBiayaPesan, catatMasuk, catatTerjual, dan tampilkan.</td></tr>
+        <tr><td><strong>Inheritance</strong></td><td><code>BarangKonsumsi</code> dan <code>BarangNonkonsumsi</code> mewarisi <code>Barang</code> dengan <code>: public Barang</code>.</td></tr>
+        <tr><td><strong>Override dan polimorfisme</strong></td><td><code>tampilkan()</code> ditimpa di setiap child. Pemanggilan melalui pointer <code>Barang*</code> otomatis memakai versi child yang tepat.</td></tr>
+      </tbody></table></div>
+    </section>
+
+    <section class="card"><h2>Contoh Kode</h2>
+      <h3>Constructor dengan member initializer list</h3>
+      <pre><code>Barang::Barang(const string&amp; k, const string&amp; n, int s, int sm, int hb)
+    : kode(k), nama(n), stok(s), stokMinimum(sm), hargaBeli(hb) {}</code></pre>
+      <p>Daftar setelah tanda titik dua mengisi atribut langsung saat object dibuat.</p>
+
+      <h3>Setter dengan validasi (encapsulation)</h3>
+      <pre><code>bool Barang::setStokMinimum(int sm) {
+    if (sm &lt; 0) return false;
+    stokMinimum = sm;
+    return true;
+}</code></pre>
+      <p>Nilai negatif ditolak dan atribut tidak berubah. Method mengembalikan <code>false</code> agar pemanggil tahu penolakannya.</p>
+
+      <h3>Penentuan status barang</h3>
+      <pre><code>string Barang::hitungStatus() const {
+    if (stok == 0) return "Habis";
+    if (stok &lt; stokMinimum) return "Menipis";
+    return "Aman";
+}</code></pre>
+      <p>Stok 0 dicek lebih dulu supaya barang yang kosong selalu berstatus Habis, bukan Menipis.</p>
+
+      <h3>Child class: constructor parent dan override</h3>
+      <pre><code>BarangKonsumsi::BarangKonsumsi(
+    const string&amp; k, const string&amp; n, int s, int sm, int hb, int masa)
+    : Barang(k, n, s, sm, hb), masaSimpanHari(masa) {}
+
+void BarangKonsumsi::tampilkan() const {
+    Barang::tampilkan();
+    cout &lt;&lt; "Jenis           : Konsumsi (masa simpan "
+         &lt;&lt; masaSimpanHari &lt;&lt; " hari)" &lt;&lt; endl;
+}</code></pre>
+      <p><code>Barang(k, n, s, sm, hb)</code> mengisi bagian parent, sedangkan <code>Barang::tampilkan()</code> menampilkan data umum sebelum child menambahkan informasi jenisnya.</p>
+
+      <h3>Membuat object dan memanggilnya lewat pointer parent</h3>
+      <pre><code>Barang* daftar[2];
+daftar[0] = new BarangKonsumsi("A01", "Mie Sedap", 3, 5, 2000, 180);
+daftar[1] = new BarangNonkonsumsi("B01", "Pulpen", 20, 5, 1500, 6);
+for (int i = 0; i &lt; 2; i++) {
+    daftar[i]-&gt;tampilkan();   // versi child yang sesuai dipanggil otomatis
+}</code></pre>
+      <p>Dua jenis child disimpan dalam satu array bertipe <code>Barang*</code>. Pada aplikasi, array inilah yang dikelola oleh <code>PersediaanManager</code>.</p>
+    </section>
+
+    <section class="card"><h2>Hasil Pengujian Class</h2>
+      <p>Pengujian class dilakukan dengan <code>uji_barang.cpp</code>. Tabel dan hasil lengkap ada pada halaman Pengujian. <!-- ISI SENDIRI: tambahkan tautan atau screenshot hasil uji_barang (assets/screenshot/uas-uji-class.png). --></p>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="container">Kelompok 6 <span aria-hidden="true">·</span> Sistem Informasi</div></footer>
+</body>
+</html>
