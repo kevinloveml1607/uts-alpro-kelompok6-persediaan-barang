@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Perbandingan UTS–UAS | Kelompok 6</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">Kelompok 6</a>
+      <nav class="main-nav" aria-label="Navigasi utama">
+        <a href="index.html">Beranda</a><a href="analisis.html">Analisis Masalah</a><a href="modul-a.html">Modul A</a><a href="modul-b.html">Modul B</a><a href="terintegrasi.html">Program Terintegrasi</a><a href="uas-perbandingan.html" aria-current="page">Perbandingan UTS-UAS</a><a href="refleksi.html">Refleksi</a><a href="pernyataan-ai.html">Pernyataan AI</a><a href="uas-class-diagram.html">UAS Class Diagram</a><a href="uas-oop.html">UAS Implementasi OOP</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+    <section class="page-heading">
+      <p class="eyebrow">Proyek UAS · Studi Kasus 06</p>
+      <h1>Perbandingan UTS dan UAS</h1>
+      <p>Pengembangan Sistem Evaluasi Persediaan Barang dari program prosedural menjadi aplikasi berbasis array dan OOP.</p>
+    </section>
+
+    <section class="card">
+      <h2>Ringkasan Perubahan</h2>
+      <p>Versi UTS memproses barang secara berurutan dan menghitung rekap dari variabel selama proses input. Versi UAS mempertahankan data barang sebagai object selama aplikasi berjalan, lalu menyediakan menu untuk mengelola, mencari, mengubah, dan merekap data tersebut.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Aspek</th><th>UTS · v1.0</th><th>UAS · pengembangan</th></tr></thead>
+          <tbody>
+            <tr><th>Struktur program</th><td>Program prosedural dibagi menjadi Modul A, Modul B, dan program terintegrasi; alur utama berada di fungsi <code>main()</code>.</td><td>Program disusun dalam class <code>Barang</code>, <code>BarangKonsumsi</code>, <code>BarangNonkonsumsi</code>, dan <code>PersediaanManager</code>.</td></tr>
+            <tr><th>Penyimpanan data</th><td>Data barang diproses satu per satu dan tidak disimpan sebagai kumpulan record yang dapat dikelola kembali.</td><td><code>PersediaanManager</code> menyimpan object barang melalui array <code>Barang*</code> berkapasitas 50 selama program berjalan.</td></tr>
+            <tr><th>Alur penggunaan</th><td>Input dan perhitungan berjalan berurutan; rekap ditampilkan setelah proses selesai.</td><td>Menu utama berulang menyediakan delapan pilihan, termasuk tambah, tampil, cari, ubah, proses, rekap, informasi, dan keluar.</td></tr>
+            <tr><th>Pencarian dan perubahan</th><td>Tidak tersedia pencarian barang berdasarkan kode maupun fitur untuk memperbaiki data yang sudah diproses.</td><td>Pencarian dilakukan berdasarkan kode; pengguna dapat mengubah nama, stok minimum, dan harga beli.</td></tr>
+            <tr><th>Transaksi persediaan</th><td>Barang masuk dan terjual menjadi bagian dari input/perhitungan per barang, bukan perubahan pada record tersimpan.</td><td>Barang masuk menambah stok; barang terjual mengurangi stok dan ditolak jika jumlah tidak valid atau melebihi stok.</td></tr>
+            <tr><th>Rekapitulasi</th><td>Akumulasi memakai variabel; data tiap barang tidak tersedia untuk menghitung ulang rekap.</td><td>Rekap dihitung dari array saat diminta, meliputi jumlah jenis barang, total dan rata-rata stok, serta stok tertinggi dan terendah. Aplikasi juga menampilkan daftar pemesanan kembali dan total biayanya.</td></tr>
+            <tr><th>Class dan OOP</th><td>Belum menggunakan class, object, encapsulation, atau inheritance.</td><td>Atribut <code>Barang</code> dienkapsulasi; dua child class menambah data khusus; method virtual <code>tampilkan()</code> digunakan secara polimorfik.</td></tr>
+            <tr><th>Validasi</th><td>Validasi input dasar tersedia, tetapi kode barang duplikat tidak ditolak dan data tidak dikelola dengan batas kapasitas.</td><td>Input divalidasi, kode duplikat ditolak, array penuh ditangani, jumlah transaksi harus positif, dan penjualan tidak boleh melebihi stok.</td></tr>
+            <tr><th>Pengujian</th><td>Pengujian dilakukan pada program prosedural Modul A, Modul B, dan integrasinya.</td><td><code>uji_barang.cpp</code> memeriksa perilaku class dan child class; <code>uji_integrasi.cpp</code> memeriksa fitur manager, termasuk kode duplikat, pencarian, transaksi, kondisi kosong, dan kapasitas 50 barang.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Evaluasi UTS dan Perbaikan di UAS</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Kekurangan UTS</th><th>Dampak</th><th>Perbaikan UAS</th></tr></thead>
+          <tbody>
+            <tr><td>Data barang tidak tersimpan sebagai kumpulan object.</td><td>Barang sebelumnya tidak dapat dilihat kembali atau digunakan untuk menghitung ulang rekap.</td><td>Menyimpan object barang di array dalam <code>PersediaanManager</code>.</td></tr>
+            <tr><td>Tidak ada pencarian dan perubahan data.</td><td>Pengguna tidak dapat menemukan barang tertentu atau memperbaiki informasi yang keliru.</td><td>Menambahkan pencarian linear berdasarkan kode dan menu ubah data.</td></tr>
+            <tr><td>Kode barang duplikat dapat masuk ke perhitungan.</td><td>Rekap dapat menghitung barang yang sama lebih dari sekali.</td><td>Memeriksa kode sebelum menambahkan object dan menolak kode yang sudah digunakan.</td></tr>
+            <tr><td>Alur program linier tanpa menu aplikasi.</td><td>Pengguna tidak dapat memilih fungsi yang diperlukan setelah input selesai.</td><td>Menghubungkan fitur melalui menu utama berulang dan submenu proses barang.</td></tr>
+            <tr><td>Rekap hanya mengandalkan nilai akumulasi dan tidak menyediakan daftar pemesanan.</td><td>Rekap tidak mengikuti perubahan data dan pengguna sulit mengetahui barang yang perlu dipesan.</td><td>Menghitung rekap dari array setiap kali dipanggil serta menampilkan daftar barang yang perlu dipesan dan total biayanya.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Evaluasi UTS lebih lengkap tersedia pada <a href="docs/evaluasi-uts.md">dokumen evaluasi UTS</a>.</p>
+    </section>
+
+    <section class="card">
+      <h2>Perubahan Struktur dan Pembagian Pekerjaan</h2>
+      <ul>
+        <li><strong>Kevin Sebastian Liem:</strong> mengembangkan parent/child class, atribut dan method OOP, class diagram, serta dokumentasi implementasi OOP.</li>
+        <li><strong>Lucy Filipini Vita Katarina:</strong> mengembangkan <code>PersediaanManager</code>, array barang, operasi pengelolaan dan menu, serta pengujian integrasi dan bukti fitur.</li>
+        <li><strong>Bersama:</strong> mengintegrasikan class dengan aplikasi, mengevaluasi hasil pengujian, dan menyusun dokumentasi proyek.</li>
+      </ul>
+      <p>Lihat <a href="uas-class-diagram.html">class diagram</a> dan <a href="uas-oop.html">penjelasan implementasi OOP</a> untuk rincian struktur program.</p>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="container">Kelompok 6 <span aria-hidden="true">·</span> Sistem Informasi</div></footer>
+</body>
+</html>
