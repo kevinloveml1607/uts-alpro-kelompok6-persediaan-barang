@@ -14,11 +14,3 @@ void BarangKonsumsi::tampilkan() const {
          << masaSimpanHari << " hari)" << endl;
 }
 
-#ifdef BARANGKONSUMSI_DEMO
-int main() {
-    BarangKonsumsi barang("K01", "Mie instan", 3, 5, 2500, 180);
-    barang.tampilkan();
-    return 0;
-}
-#endif
-

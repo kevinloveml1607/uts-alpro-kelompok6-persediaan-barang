@@ -13,12 +13,3 @@ void BarangNonkonsumsi::tampilkan() const {
     cout << "Jenis           : Non konsumsi (garansi "
          << garansiBulan << " bulan)" << endl;
 }
-
-
-#ifdef BARANGNONKONSUMSI_DEMO
-int main() {
-    BarangNonkonsumsi barang("N01", "Pulpen", 20, 5, 1500, 6);
-    barang.tampilkan();
-    return 0;
-}
-#endif
