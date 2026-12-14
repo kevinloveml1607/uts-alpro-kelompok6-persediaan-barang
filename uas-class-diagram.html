@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>UAS Class Diagram | Kelompok 6</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">Kelompok 6</a>
+      <nav class="main-nav" aria-label="Navigasi utama">
+        <a href="index.html">Beranda</a><a href="analisis.html">Analisis Masalah</a><a href="modul-a.html">Modul A</a><a href="modul-b.html">Modul B</a><a href="terintegrasi.html">Program Terintegrasi</a><a href="refleksi.html">Refleksi</a><a href="pernyataan-ai.html">Pernyataan AI</a><a href="uas-class-diagram.html" aria-current="page">UAS Class Diagram</a><a href="uas-oop.html">UAS Implementasi OOP</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+    <section class="page-heading"><p class="eyebrow">Proyek UAS · Studi Kasus 06</p><h1>Class Diagram</h1><p>Sistem Evaluasi Persediaan Barang berbasis class, object, dan inheritance</p></section>
+
+    <section class="card"><h2>Diagram</h2>
+      <a href="docs/class-diagram.png"><img src="docs/class-diagram.png" alt="Class diagram Barang, BarangKonsumsi, BarangNonkonsumsi, dan PersediaanManager"></a>
+      <p>Klik gambar untuk melihat ukuran penuh. File sumber yang dapat diedit di draw.io: <a href="docs/class-diagram.drawio">class-diagram.drawio</a>.</p>
+    </section>
+
+    <section class="card"><h2>Cara Membaca Diagram</h2>
+      <div class="table-wrap"><table><thead><tr><th>Tanda</th><th>Artinya</th></tr></thead><tbody>
+        <tr><td>Kotak tiga bagian</td><td>Nama class, atribut, dan method</td></tr>
+        <tr><td><code>-</code></td><td>Anggota <em>private</em>: hanya dapat diakses di dalam class itu sendiri (encapsulation)</td></tr>
+        <tr><td><code>+</code></td><td>Anggota <em>public</em>: dapat dipanggil dari luar class</td></tr>
+        <tr><td>Panah dengan segitiga kosong</td><td>Pewarisan (inheritance): class di pangkal panah mewarisi class di ujung panah</td></tr>
+        <tr><td>Garis dengan belah ketupat kosong</td><td>Agregasi: satu class menyimpan banyak object dari class lain</td></tr>
+        <tr><td><code>0..50</code></td><td>Satu <code>PersediaanManager</code> menyimpan 0 sampai 50 object <code>Barang</code></td></tr>
+      </tbody></table></div>
+    </section>
+
+    <section class="card"><h2>Penjelasan Class</h2>
+      <div class="table-wrap"><table><thead><tr><th>Class</th><th>Peran</th><th>Atribut</th><th>Method utama</th></tr></thead><tbody>
+        <tr><td><strong>Barang</strong></td><td>Parent class: data dan perhitungan satu barang</td><td>kode, nama, stok, stokMinimum, hargaBeli (semua private)</td><td>getter dan setter dengan validasi, hitungStatus, hitungJumlahPesan, hitungBiayaPesan, catatMasuk, catatTerjual, tampilkan</td></tr>
+        <tr><td><strong>BarangKonsumsi</strong></td><td>Child class: barang yang dikonsumsi</td><td>masaSimpanHari</td><td>getMasaSimpan, tampilkan (menambahkan informasi masa simpan)</td></tr>
+        <tr><td><strong>BarangNonkonsumsi</strong></td><td>Child class: barang non konsumsi</td><td>garansiBulan</td><td>getGaransi, tampilkan (menambahkan informasi garansi)</td></tr>
+        <tr><td><strong>PersediaanManager</strong></td><td>Class pengelola: menyimpan array pointer <code>Barang*</code> dan menyediakan fitur aplikasi</td><td><!-- ISI SENDIRI: samakan dengan kotak PersediaanManager pada diagram terbaru (Lucy). --></td><td><!-- ISI SENDIRI: samakan dengan method pada diagram terbaru (Lucy). --></td></tr>
+      </tbody></table></div>
+    </section>
+
+    <section class="card"><h2>Hubungan Antar Class</h2>
+      <ul>
+        <li><strong>Inheritance:</strong> <code>BarangKonsumsi</code> dan <code>BarangNonkonsumsi</code> mewarisi <code>Barang</code>, sehingga keduanya memiliki seluruh atribut dan method <code>Barang</code> dan hanya menambahkan atribut serta perilaku khususnya.</li>
+        <li><strong>Agregasi:</strong> <code>PersediaanManager</code> memiliki array <code>Barang*</code>. Karena yang disimpan adalah pointer ke parent, satu array dapat memuat kedua jenis child class.</li>
+        <li><strong>Polimorfisme:</strong> method <code>tampilkan()</code> dideklarasikan <code>virtual</code> di <code>Barang</code> dan ditimpa (<code>override</code>) di setiap child, sehingga pemanggilan melalui <code>Barang*</code> menampilkan informasi yang sesuai dengan jenis barangnya.</li>
+      </ul>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="container">Kelompok 6 <span aria-hidden="true">·</span> Sistem Informasi</div></footer>
+</body>
+</html>
