@@ -5,10 +5,17 @@
 using namespace std;
 
 int main() {
-    
     Barang* daftar[2];
     daftar[0] = new BarangKonsumsi("A01", "Mie Sedap", 3, 5, 2000, 180);
     daftar[1] = new BarangNonkonsumsi("B01", "Pulpen", 20, 5, 1500, 6);
+
+    BarangKonsumsi barangMasaSimpanBatas("K02", "Susu", 1, 5, 3000, 30);
+    BarangKonsumsi barangMasaSimpanLebih("K03", "Makanan", 1, 5, 3000, 31);
+    cout << "=== Uji method khusus child ===" << endl;
+    cout << "Masa simpan pendek (30 hari): "
+         << (barangMasaSimpanBatas.masaSimpanPendek() ? "ya" : "tidak") << endl;
+    cout << "Masa simpan pendek (31 hari): "
+         << (barangMasaSimpanLebih.masaSimpanPendek() ? "ya" : "tidak") << endl;
 
     cout << "=== Tampil awal ===" << endl;
     for (int i = 0; i < 2; i++) {

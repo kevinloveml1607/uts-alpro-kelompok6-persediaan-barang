@@ -8,6 +8,10 @@ int BarangKonsumsi::getMasaSimpan() const {
     return masaSimpanHari;
 }
 
+bool BarangKonsumsi::masaSimpanPendek() const {
+    return masaSimpanHari <= 30;
+}
+
 void BarangKonsumsi::tampilkan() const {
     Barang::tampilkan();
     cout << "Jenis           : Konsumsi (masa simpan "
