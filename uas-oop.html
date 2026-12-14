@@ -46,6 +46,17 @@
       </tbody></table></div>
     </section>
 
+    <section class="card"><h2>Petunjuk Menjalankan Program</h2>
+      <ol>
+        <li>Pastikan compiler C++ <code>g++</code> sudah terpasang.</li>
+        <li>Buka PowerShell pada folder utama repository.</li>
+        <li>Kompilasi aplikasi utama dengan source class dan manager berikut:</li>
+      </ol>
+      <pre><code>g++ -std=c++11 -Wall -Wextra -pedantic src\aplikasi.cpp src\PersediaanManager.cpp src\Barang.cpp src\BarangKonsumsi.cpp src\BarangNonkonsumsi.cpp -o persediaan.exe</code></pre>
+      <p>Setelah kompilasi berhasil, jalankan aplikasi dan ikuti petunjuk input yang tampil. Pilih menu 8 untuk keluar:</p>
+      <pre><code>.\persediaan.exe</code></pre>
+    </section>
+
     <section class="card"><h2>Contoh Kode</h2>
       <h3>Constructor dengan member initializer list</h3>
       <pre><code>Barang::Barang(const string&amp; k, const string&amp; n, int s, int sm, int hb)
