@@ -17,7 +17,7 @@
     </div>
   </header>
   <main class="container">
-    <section class="page-heading"><p class="eyebrow">Studi Kasus 06 · Kelompok 6</p><h1>Pernyataan Penggunaan AI</h1><p>Anggota: Kevin Sebastian Liem (NIM 322610006), Modul A</p></section>
+    <section class="page-heading"><p class="eyebrow">Studi Kasus 06 · Kelompok 6</p><h1>Pernyataan Penggunaan AI</h1><p>Anggota: Kevin Sebastian Liem (NIM 322610006, Modul A) dan Lucy Filipini Vita Katarina (NIM 322610008, Modul B dan Persediaan UAS).</p></section>
 
     <section class="card"><h2>1. Claude (Anthropic)</h2>
       <div class="table-wrap"><table>
@@ -63,7 +63,7 @@
       </table></div>
     </section>
 
-    <section class="card"><h2>3. Bantuan AI pada UAS</h2>
+    <section class="card"><h2>3. Bantuan AI yang Digunakan Kevin pada UAS</h2>
       <div class="table-wrap"><table>
         <tbody>
           <tr><th>Bentuk bantuan</th><td>Saya meminta bantuan untuk memperbaiki kode ketika diperlukan dan mendapatkan panduan melakukan commit serta push ke GitHub.</td></tr>
@@ -73,8 +73,27 @@
       </table></div>
     </section>
 
-    <section class="card"><h2>4. Pernyataan</h2>
-      <p>Semua bagian yang memakai bantuan AI telah saya baca, uji, dan pahami, sehingga dapat saya jelaskan dan modifikasi saat presentasi.</p>
+    <section class="card"><h2>4. Penggunaan AI oleh Lucy Filipini Vita Katarina pada UAS</h2>
+      <div class="table-wrap"><table>
+        <tbody>
+          <tr><th>Nama alat dan tujuan</th><td>
+            <ul>
+              <li><strong>Claude:</strong> membantu mendiskusikan struktur method pada <code>PersediaanManager</code>, logika validasi kondisi batas, skenario pengujian integrasi, dan perapian dokumentasi.</li>
+              <li><strong>GitHub Copilot di Visual Studio Code:</strong> membantu autocomplete sintaks C++ dan pengecekan cepat saat menulis kode.</li>
+            </ul>
+          </td></tr>
+          <tr><th>Contoh prompt</th><td><q>Bagaimana cara mengelola array pointer objek di C++ pada class manager agar tidak terjadi memory leak, serta bagaimana cara membuat validasi input angka menggunakan <code>cin.fail()</code> dan <code>cin.ignore()</code> agar program tidak infinite loop saat pengguna memasukkan huruf pada menu 1–8?</q></td></tr>
+          <tr><th>Output atau saran AI</th><td>Claude memberi contoh pengelolaan dan penghapusan objek melalui destructor, pola pemeriksaan kegagalan input stream, serta ide skenario uji kondisi batas. Copilot memberi saran autocomplete saat menulis fungsi tampilan dan rekapitulasi.</td></tr>
+          <tr><th>Penyesuaian dan verifikasi</th><td>
+            <p>Saran AI ditinjau dan disesuaikan dengan spesifikasi tugas. Implementasi memakai array pointer statis <code>Barang* daftar[MAKS]</code> dengan <code>MAKS = 50</code>, tanpa <code>std::vector</code>. Prompt tentang <code>cin.fail()</code> dan <code>cin.ignore()</code> merupakan diskusi pendekatan; pada kode aplikasi akhir, validasi bilangan dilakukan dengan membaca satu baris lalu memeriksa nilainya melalui <code>stringstream</code> dan rentang yang diizinkan.</p>
+            <p>Pengujian integrasi dijalankan pada 20 skenario dan hasil yang dicatat adalah 20 lulus, 0 gagal. Lucy juga menyatakan melakukan pengujian alur menu secara mandiri.</p>
+          </td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section class="card"><h2>5. Pernyataan</h2>
+      <p>Setiap anggota meninjau dan menyesuaikan saran AI yang digunakan, serta bertanggung jawab memahami dan menjelaskan kontribusinya saat presentasi.</p>
     </section>
   </main>
   <footer class="site-footer"><div class="container">Kelompok 6 <span aria-hidden="true">·</span> Sistem Informasi</div></footer>
