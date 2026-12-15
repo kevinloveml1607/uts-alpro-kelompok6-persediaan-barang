@@ -51,4 +51,5 @@ g++ -std=c++11 -Wall -Wextra -pedantic src\uji_integrasi.cpp src\PersediaanManag
 - [Analisis kebutuhan UAS](https://kevinloveml1607.github.io/uts-alpro-kelompok6-persediaan-barang/uas-analisis.html)
 - [Diagram class UAS](https://kevinloveml1607.github.io/uts-alpro-kelompok6-persediaan-barang/uas-class-diagram.html)
 - [Pengujian class](https://kevinloveml1607.github.io/uts-alpro-kelompok6-persediaan-barang/docs/pengujian-class.html)
+- [Pengujian integrasi](https://kevinloveml1607.github.io/uts-alpro-kelompok6-persediaan-barang/docs/pengujian-integrasi.html)
 - [Release v2.0-UAS](https://github.com/kevinloveml1607/uts-alpro-kelompok6-persediaan-barang/releases/tag/v2.0-UAS)
