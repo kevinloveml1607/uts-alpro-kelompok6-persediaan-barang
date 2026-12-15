@@ -23,13 +23,34 @@
       <h3>Pembagian Pekerjaan</h3>
       <div class="table-wrap"><table><thead><tr><th>Anggota</th><th>Pekerjaan UAS berdasarkan repository</th></tr></thead><tbody>
         <tr><td>Kevin Sebastian Liem</td><td>Membuat class <code>Barang</code>, <code>BarangKonsumsi</code>, dan <code>BarangNonkonsumsi</code> beserta implementasinya pada file <code>.cpp</code>; menyusun class diagram dan dokumentasi OOP serta halaman GitHub Pages terkait.</td></tr>
-        <tr><td>Lucy Filipini Vita Katarina</td><td>Membuat <code>PersediaanManager</code> dan array berkapasitas 50 barang; mengembangkan fitur tambah, tampil, cari, ubah, transaksi, pemesanan kembali, rekap, menu aplikasi, serta program uji integrasi.</td></tr>
+        <tr><td>Lucy Filipini Vita Katarina</td><td>Membuat <code>PersediaanManager</code> dan array pointer polimorfik <code>Barang*</code> berkapasitas 50 barang; mengembangkan fitur tambah, tampil, cari, ubah, transaksi, pemesanan kembali, rekap, menu aplikasi, serta program uji integrasi.</td></tr>
         <tr><td>Bersama</td><td>Menghubungkan class barang dan manager di aplikasi utama, menguji integrasi, dan menyusun dokumentasi proyek UAS.</td></tr>
       </tbody></table></div>
       <h3>Kontribusi Kevin</h3>
       <p>Saya mengerjakan bagian OOP, terutama class induk <code>Barang</code> dan kedua class turunannya. Saya juga menyusun class diagram serta dokumentasi implementasi OOP dan halaman GitHub Pages untuk menjelaskan pekerjaan tersebut.</p>
       <h3>Bagian Tersulit Kevin</h3>
       <p>Bagian tersulit bagi saya adalah mengerjakan OOP pada class, menyusun class diagram, dan menggabungkan class-class tersebut ke dalam aplikasi.</p>
+      <h3>Kontribusi Lucy</h3>
+      <p>Pada UAS, Lucy mengembangkan <code>PersediaanManager</code> dengan array pointer polimorfik <code>Barang* daftar[50]</code>. Pekerjaannya mencakup pengelolaan data barang, validasi kode duplikat dan kapasitas, transaksi stok masuk dan terjual, daftar serta biaya pemesanan kembali, rekap stok, menu aplikasi, dan pengujian integrasi. Pada UTS, Lucy mengerjakan Modul B.</p>
+      <h3>Bagian Tersulit Lucy</h3>
+      <p>Pada UTS, tantangannya adalah menyelaraskan logika Modul B dengan flowchart dan halaman HTML. Pada UAS, tantangannya adalah mengelola array pointer polimorfik dan kepemilikan memori, menangani kondisi batas seperti kode duplikat, kapasitas penuh, dan penjualan melebihi stok, serta mengintegrasikan perubahan dari branch kerja ke program utama.</p>
+    </section>
+
+    <section class="card">
+      <h2>Kesalahan dan Perbaikan pada UAS</h2>
+      <ul>
+        <li>Validasi input menu dan angka diperkuat agar input yang bukan bilangan bulat atau di luar rentang ditolak dan diminta ulang.</li>
+        <li>Kode barang duplikat, kapasitas penuh, transaksi dengan jumlah tidak valid, dan penjualan melebihi stok ditangani sebagai kondisi penolakan.</li>
+        <li>Fitur tampil dan rekap menangani kondisi belum ada data. Pengujian integrasi mencakup 20 skenario, dan hasil yang dicatat adalah 20 lulus.</li>
+        <li>Diagram class dan dokumentasi diperiksa agar sesuai dengan struktur serta operasi yang ada pada kode.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>Pengetahuan yang Diperoleh pada UAS</h2>
+      <p>Melalui pengembangan UAS, Lucy memperoleh pengalaman menerapkan OOP dan polimorfisme untuk mengelola objek barang melalui <code>PersediaanManager</code>, menjaga kepemilikan memori objek, merancang validasi kondisi batas, menyusun pengujian integrasi, serta berkolaborasi menggunakan branch dan riwayat commit.</p>
+      <h3>Pengembangan Selanjutnya</h3>
+      <p>Program UAS memisahkan class barang dan manager, menggunakan array pointer berkapasitas 50, serta menyediakan pencarian, transaksi stok, pemesanan kembali, dan rekapitulasi. Pengembangan berikutnya dapat menambahkan penyimpanan data persisten, misalnya CSV atau JSON, dan fitur pengurutan data.</p>
     </section>
 
     <section class="card">
